@@ -1,0 +1,2 @@
+# Nur für den Gemini-Pfad nötig. Der Dummy-Modus läuft ohne Drittpakete.
+requests>=2.31

@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Musterbibliothek auf MECHANISMUS-Ebene (kein Rezept, keine Anleitung). Wird in Block 2 befuellt und fuer die neuartigkeit-Erkennung genutzt. Jedes Muster: muster_id, gefahrenklasse, kurzbeschreibung (triage-tauglich), typische_tarnung, schweregrad.",
+  "muster": []
+}
