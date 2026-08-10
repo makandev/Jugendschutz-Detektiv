@@ -20,6 +20,24 @@ Chronologisch. Jede bewusste Weichenstellung mit kurzer Begründung.
 - **D6: Eigener Mini-`.env`-Loader.** Grund: keine zusätzliche Abhängigkeit nötig; der
   Dummy-Pfad läuft komplett ohne Drittpakete.
 
+## 2026-08-10 — Automatische Suche (vorgezogener Teil von Block 5)
+
+- **D7: Automatische Suche NUR über zulässige Quellen (R2).** X, Facebook, TikTok, Instagram
+  werden **nicht** angezapft — dort gibt es keinen ToS-konformen freien Sucheinstieg, und
+  aktives Absuchen „dunkler Ecken“ verletzt zusätzlich R3. Umgesetzt wird ein steckbares
+  `Quelle`-Interface (`sammler/`), erste Quelle **YouTube Data API v3** (offiziell, eigener
+  Key, `safeSearch=strict`, nur öffentliche Metadaten, keine Medien/Kommentare).
+- **D8: Netzwerk-Befund der Ausführungsumgebung.** Die Policy erlaubt `googleapis.com`,
+  blockt aber `mastodon.social` und `reddit.com` (403 CONNECT). Deshalb ist YouTube der
+  hier technisch nutzbare, konforme Connector.
+- **D9: YouTube braucht eigenen Key** (`YOUTUBE_API_KEY`). Der Gemini-Key gilt dafür nicht;
+  YouTube Data API v3 muss im Google-Cloud-Projekt aktiviert werden.
+- **D10: Live-Demo ohne eigenen Key** lief über eine allgemeine Web-Suche auf
+  Awareness-/Warnungs-Ebene (Nachrichten über Trends), NICHT über Anleitungen (R6). Nur zur
+  Veranschaulichung der Pipeline; kein dauerhafter Bestandteil des Scanners.
+
 ## Datenquellen (R2)
-- Bisher **nur synthetische, erfundene Beispieltexte** (`data/beispiele.json`). Keine echten
-  Quellen angebunden. Block 5 (echte Quellen) erst nach Blöcken 1–4.
+- Synthetische, erfundene Beispieltexte (`data/beispiele.json`) für den Benchmark.
+- Zulässige automatische Suche: YouTube Data API v3 (mit eigenem Key).
+- Manuell/über Connector gesammelte Feeds via `--input` (Fundort wird für die menschliche
+  Prüfung mitgeführt, R5).

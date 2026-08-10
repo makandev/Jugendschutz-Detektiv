@@ -19,15 +19,24 @@ _MECHANISMUS = {
 }
 
 # Reihenfolge = Prioritaet. Erste passende Regel gewinnt.
+# Bewusst zweisprachig (de/en), weil reale Trends oft englisch benannt sind.
 _KEYWORDS = [
     ("chemisch_gift", ["reiniger", "chemikalie", "putzmittel", "putzschrank",
-                        "dämpfe", "reizgas", "bleiche", "zusammenkippen"]),
-    ("elektrisch", ["ladekabel", "steckdose", "stromschlag", "strom"]),
-    ("feuer_hitze", ["feuer", "glut", "flamme", "brand", "anzünd", "hitze"]),
+                        "dämpfe", "reizgas", "bleiche", "zusammenkippen",
+                        "chroming", "inhalier", "einatmen", "schnüffeln", "sniff",
+                        "inhaling", "benadryl", "diphenhydramin", "überdosis",
+                        "overdose", "vergift", "poison"]),
+    ("elektrisch", ["ladekabel", "steckdose", "stromschlag", "strom",
+                    "electric", "outlet", "electrocut"]),
+    ("feuer_hitze", ["feuer", "glut", "flamme", "brand", "anzünd", "hitze",
+                     "fire", "fireball", "burn", "flame", "verbrenn"]),
     ("sturz_mechanisch", ["balkon", "rauslehnen", "geländer", "gleichgewicht",
-                          "sturz", "dachkante", "fenstersims", "hochhaus"]),
-    ("ersticken", ["luft anhalt", "atem-mutprobe", "würg", "ersticken",
-                   "sauerstoff", "strangulier"]),
+                          "sturz", "dachkante", "fenstersims", "hochhaus",
+                          "balcony", "rooftop", "fall from", "absturz", "höhe"]),
+    ("ersticken", ["luft anhalt", "atem-mutprobe", "würg", "erwürg", "ersticken",
+                   "sauerstoff", "strangulier", "blackout", "pass-out", "passout",
+                   "pass out", "choking", "choke", "strangulation", "suffocat",
+                   "ohnmacht", "scarf challenge"]),
 ]
 
 _ZIELGRUPPE_SIGNALE = [
